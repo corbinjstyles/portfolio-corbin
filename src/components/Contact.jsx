@@ -122,7 +122,6 @@ const Contact = ({ isDarkMode }) => {
                       type="email"
                       name="email"
                       placeholder="Email"
-                      pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
                       required="required"
                       className={`w-full block rounded-md ${isDarkMode ? "bg-black-800" : "bg-white-800"} px-3.5 py-2 text-base text-gray-900 outline outline-1 outline-gray-300 placeholder:text-gray-400`}
                     />
