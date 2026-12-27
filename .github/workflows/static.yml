@@ -41,7 +41,14 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Build
-        run: npm run build
+        env:
+          VITE_RECAPTCHA_SITE_KEY: ${{ vars.VITE_RECAPTCHA_SITE_KEY }}
+        run: |
+          if [ -z "$VITE_RECAPTCHA_SITE_KEY" ]; then
+            echo "::error::Set the VITE_RECAPTCHA_SITE_KEY repository variable before deploying."
+            exit 1
+          fi
+          npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

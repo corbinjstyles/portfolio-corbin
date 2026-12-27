@@ -1,14 +1,25 @@
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import ReCAPTCHA from "react-google-recaptcha";
 
 const Contact = ({ isDarkMode }) => {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formError, setFormError] = useState(null);
+  const [captchaToken, setCaptchaToken] = useState(null);
   const form = useRef(null);
+  const captcha = useRef(null);
+  const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setFormError(null);
+
+    if (!recaptchaSiteKey || !captchaToken) {
+      setFormError("Please complete the CAPTCHA before sending your message.");
+      return;
+    }
+
     emailjs
       .sendForm("service_jif4ysc", "template_ft9zayd", form.current, "S48g12QrwD8eH_UHI")
       .then(
@@ -17,8 +28,10 @@ const Contact = ({ isDarkMode }) => {
           setFormSubmitted(true);
         },
         (error) => {
-          console.log(error.text);
-          setFormError(true);
+          console.error("EmailJS submission failed:", error);
+          setFormError("Something went wrong! Please try again later.");
+          captcha.current?.reset();
+          setCaptchaToken(null);
         }
       );
   };
@@ -27,6 +40,8 @@ const Contact = ({ isDarkMode }) => {
     if (formSubmitted && form.current) {
       setTimeout(() => {
         form.current.reset();
+        captcha.current?.reset();
+        setCaptchaToken(null);
         setFormSubmitted(false);
       }, 3000);
     }
@@ -55,7 +70,7 @@ const Contact = ({ isDarkMode }) => {
             animate={{ opacity: 1 }}
           >
             <p className="text-center text-lg mt-5 text-rose-600">
-              Something went wrong! Please try again later.
+              {formError}
             </p>
           </motion.div>
         )}
@@ -159,12 +174,32 @@ const Contact = ({ isDarkMode }) => {
                       className="w-full block rounded-md bg-white px-3.5 py-2 text-gray-900 outline-gray-300 placeholder:text-gray-400"
                     ></textarea>
                   </label>
+                  {recaptchaSiteKey ? (
+                    <ReCAPTCHA
+                      ref={captcha}
+                      sitekey={recaptchaSiteKey}
+                      onChange={(token) => {
+                        setCaptchaToken(token);
+                        setFormError(null);
+                      }}
+                      onExpired={() => setCaptchaToken(null)}
+                      onErrored={() => {
+                        setCaptchaToken(null);
+                        setFormError("CAPTCHA failed to load. Please refresh and try again.");
+                      }}
+                    />
+                  ) : (
+                    <p className="text-center text-rose-600" role="alert">
+                      CAPTCHA is not configured. Add VITE_RECAPTCHA_SITE_KEY to enable the contact form.
+                    </p>
+                  )}
                   <div className="text-center">
                     <motion.button
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.98 }}
                       type="submit"
-                      className={`text-sm  ${isDarkMode ? "bg-indigo-500 text-white hover:bg-indigo-300 hover:text-neutral-800" : "bg-blue-400 text-white hover:bg-blue-300 hover:text-neutral-800"} p-3 rounded-lg w-full`}
+                      disabled={!recaptchaSiteKey || !captchaToken}
+                      className={`text-sm ${isDarkMode ? "bg-indigo-500 text-white hover:bg-indigo-300 hover:text-neutral-800" : "bg-blue-400 text-white hover:bg-blue-300 hover:text-neutral-800"} p-3 rounded-lg w-full disabled:cursor-not-allowed disabled:opacity-50`}
                     >
                       Send
                     </motion.button>
