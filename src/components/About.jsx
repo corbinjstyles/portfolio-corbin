@@ -111,22 +111,17 @@ const About = ({ isDarkMode }) => {
                     isDarkMode ? "text-white" : "text-black"
                   }`}
                 >
-                  I am a software developer with two and a half years of
-                  hands-on experience. I've worked with many people in the past
-                  both in school and in the marketplace and have continued to
-                  learn more about the industry while networking with others.
-                  Each project I've worked on has always taught me something new
-                  and continues to build more and more excitement for the
-                  challenges that revolve around it.
+                  Welcome to my portfolio! 
                   <br />
+                  I'm currently working as a Technology & Compliance Specialist 
+                  at Texas Associations of Professionals Federal Credit Union (TAPFCU), 
+                  where I maintain and monitor our technology systems and 
+                  ensure compliance with NCUA regulations. 
+                  <br/>
+                  I've worked with many people in the past,
+                  both in school and in the marketplace, and have continued to
+                  interact with numerous professionals across different fields in the IT industry.
                   <br />
-                  With my professional experience, I have worked with a variety
-                  of technologies, including ReactJS, MySQL, Spring Boot,
-                  AngularTS, and MongoDB. I started growing an interest with web
-                  software engineering when I worked on a fresher project with
-                  HCLTech with a few co-workers. It gave me a hunger for
-                  technical work in hopes to providing cutting edge solutions
-                  that leverage business growth.
                 </p>
               </div>
             </motion.div>

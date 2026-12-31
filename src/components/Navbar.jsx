@@ -19,10 +19,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen, toggleTheme, isDarkMode }) => {
         initial={{ opacity: 0, x: 100 }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
         viewport={{ once: true }}
-        className={`fixed top-0 ${sidebarOpen ? "left-4" : "left-0"
-          } right-0 z-50 rounded-l flex-row bg-red-400 mb-5 flex items-center justify-between py-1 ${sidebarOpen ? "ml-44" : "ml-10"
-          }`}
-      // style={{ width: sidebarOpen ? "-calc(100%)" : "-calc(100%)" }}
+        className="fixed top-0 left-0 right-0 z-50 rounded-l rounded-r flex-row bg-red-400 mb-5 flex items-center justify-between py-1 ml-3 mr-3"
       >
         <div className="flex flex-shrink-0 items-center">
           <button
@@ -53,9 +50,17 @@ const Navbar = ({ toggleSidebar, sidebarOpen, toggleTheme, isDarkMode }) => {
         initial={{ x: "100%" }}
         animate={{ x: sidebarOpen ? 0 : "-101%" }}
         transition={{ duration: 0, ease: "easeInOut" }}
-        className={`bg-red-400 fixed top-0 left-0 h-full w-44 shadow-lg`}
+        className="bg-red-400 fixed top-0 left-0 h-full w-44 shadow-lg z-[60]"
       >
         <div className="flex flex-col items-center justify-center h-full my-10 top:0">
+          <button
+            onClick={toggleSidebar}
+            className="absolute top-4 right-4 text-2xl"
+            aria-label="Close sidebar"
+            data-tip="Close"
+          >
+            <FaTimes />
+          </button>
           <motion.b className="mx-4 text-4xl bold">CS</motion.b>
           <div className={`w-full border-t border-neutral-600 my-2`} />
           <div className={`${isDarkMode ? "bg-black" : "bg-white"} w-full`}>
@@ -67,6 +72,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen, toggleTheme, isDarkMode }) => {
                 duration={300}
                 offset={-120}
                 className="w-full"
+                onClick={toggleSidebar}
               >
             <motion.div
               className="bg-red-400 w-full text-center cursor-pointer transition-all duration-100 ease-in-out hover:w-full"
@@ -88,6 +94,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen, toggleTheme, isDarkMode }) => {
               duration={300}
               offset={-120}
               className="w-full"
+              onClick={toggleSidebar}
             >
               <motion.div
                 type="button"
@@ -109,6 +116,7 @@ const Navbar = ({ toggleSidebar, sidebarOpen, toggleTheme, isDarkMode }) => {
               duration={300}
               offset={-120}
               className="w-full"
+              onClick={toggleSidebar}
             >
               <motion.div
                 className="bg-red-400 w-full text-center cursor-pointer transition-all duration-100 ease-in-out hover:w-full"

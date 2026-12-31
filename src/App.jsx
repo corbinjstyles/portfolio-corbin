@@ -25,9 +25,8 @@ const App = () => {
   return (
     <React.Fragment>
       <div
-        className={`overflow-x-hidden overflow-y-hidden antialiased selection:bg-white-300 selection:text-white-900 ${
-          sidebarOpen ? "ml-44" : "ml-0"
-        } ${isDarkMode ? "text-neutral-900 bg-black" : "text-black bg-white"}`} // Apply theme classes
+        className={`overflow-x-hidden overflow-y-hidden antialiased selection:bg-white-300 selection:text-white-900
+          ${isDarkMode ? "text-neutral-900 bg-black" : "text-black bg-white"}`} // Apply theme classes
       >
         <div className="fixed top-0 -z-10 h-full w-full">
           <div
@@ -44,6 +43,17 @@ const App = () => {
           toggleTheme={toggleTheme}
           isDarkMode={isDarkMode}
         />
+        {sidebarOpen && (
+          <motion.button
+            type="button"
+            aria-label="Close sidebar"
+            onClick={toggleSidebar}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.15 }}
+            className="fixed inset-y-0 right-0 left-44 z-[55] cursor-default bg-black/50"
+          />
+        )}
         <div className="container mx-auto px-4">
           <Hero isDarkMode={isDarkMode} />
           <About isDarkMode={isDarkMode} />
